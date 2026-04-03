@@ -3,104 +3,327 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Nettle Company</title>
+    <title>Hppn</title>
     <link rel="icon" type="image/svg+xml" href="assets/marque.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="h-screen overflow-hidden bg-neutral-800">
-    <div class="flex flex-col-reverse md:flex-row h-full">
-      <div id="bg-col" class="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
-        <div class="bg-neutral-900" id="slides"></div>
-        <img src="assets/marque.svg" class="absolute inset-0 m-auto w-auto h-auto max-w-[200px] max-h-[60%] z-10 opacity-95" alt="Marque" />
-      </div>
-      <div class="w-full md:w-1/2 h-1/2 md:h-full bg-neutral-800 flex items-center justify-center">
-        <span class="text-white text-6xl tracking-widest" style="font-family: 'Cormorant Garamond', serif; font-weight: 500">Nettle</span>
-      </div>
-    </div>
-
     <style>
-      .slide {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: top center;
-        opacity: 0;
-        transition: opacity 1s ease-in-out;
-      }
-      .slide.active {
-        opacity: 1;
+      * {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       }
     </style>
-    <script>
-      const lgImages = [
-        'assets/home-bg/nettle-bg-lg-1.jpg',
-        'assets/home-bg/nettle-bg-lg-2.jpg',
-        'assets/home-bg/nettle-bg-lg-3.jpg',
-        'assets/home-bg/nettle-bg-lg-4.jpg',
-        'assets/home-bg/nettle-bg-lg-5.jpg',
-        'assets/home-bg/nettle-bg-lg-6.jpg',
-        'assets/home-bg/nettle-bg-lg-7.jpg',
-        'assets/home-bg/nettle-bg-lg-8.jpg',
-      ];
-      const smImages = [
-        'assets/home-bg/nettle-bg-sm-1.jpg',
-        'assets/home-bg/nettle-bg-sm-2.jpg',
-        'assets/home-bg/nettle-bg-sm-3.jpg',
-        'assets/home-bg/nettle-bg-sm-4.jpg',
-        'assets/home-bg/nettle-bg-sm-5.jpg',
-        'assets/home-bg/nettle-bg-sm-6.jpg',
-        'assets/home-bg/nettle-bg-sm-7.jpg',
-        'assets/home-bg/nettle-bg-sm-8.jpg',
-      ];
+  </head>
+  <body class="bg-black text-white">
+    <!-- HERO -->
+    <section class="min-h-screen flex flex-col-reverse md:flex-row">
+      <div class="relative w-full md:w-1/2 h-64 md:h-auto bg-black flex items-center justify-center md:sticky md:top-0 md:min-h-screen">
+        <img src="assets/marque.svg" class="w-auto h-auto max-w-[160px] opacity-95" alt="Marque" />
+      </div>
+      <div class="w-full md:w-1/2 flex flex-col justify-center px-10 py-20 md:px-16 md:py-32 border-l border-neutral-900">
+        <h1 class="text-3xl md:text-4xl font-semibold leading-tight mb-8">Practical technology transformation for leaders who need action, not theatre</h1>
+        <p class="text-neutral-400 text-smleading-relaxed mb-6">
+          HPPN helps CEOs and senior leadership teams make sense of complex technology choices, align teams around the right plan, and deliver meaningful change
+          in a way that is pragmatic, affordable and grounded in operational reality.
+        </p>
+        <p class="text-neutral-400 text-smleading-relaxed mb-12">
+          We sit between two extremes: internal teams doing tactical work in silos, and large consultancies that produce expensive strategies then disappear
+          before delivery. HPPN offers a different model — collaborative, modular and designed to reduce risk at every stage.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contact" class="px-6 py-3 bg-white text-black font-semibold text-sm tracking-wider hover:bg-neutral-200 transition-colors text-center"
+            >Book an introductory call</a
+          >
+          <a
+            href="#delivery"
+            class="px-6 py-3 border border-neutral-600 text-white font-semibold text-sm tracking-wider hover:border-white transition-colors text-center"
+            >See how it works</a
+          >
+        </div>
+      </div>
+    </section>
 
-      const images = window.matchMedia('(min-width: 768px)').matches ? lgImages : smImages;
-      const container = document.getElementById('slides');
-      let current = Math.floor(Math.random() * images.length);
+    <!-- POSITIONING -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-4">A more useful place to stand</h2>
+        <p class="text-neutral-400 text-smmb-16 max-w-2xl">
+          Most organisations are caught between two imperfect options when it comes to technology and AI-led change.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-neutral-950 border border-neutral-900 p-8">
+            <h3 class="font-semibold mb-4">Internal teams</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Close to the work, but often stretched thin and focused on immediate operational pressures. Important decisions about systems, AI and process can
+              become fragmented across departments, without enough time or space for joined-up thinking.
+            </p>
+          </div>
+          <div class="bg-neutral-950 border border-neutral-900 p-8">
+            <h3 class="font-semibold mb-4">Traditional consultancies</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Strong on frameworks and slide decks, but often too expensive, too abstract and too far removed from implementation. Strategy is delivered, then
+              accountability quietly disappears.
+            </p>
+          </div>
+          <div class="bg-white text-black p-8">
+            <h3 class="font-semibold mb-4">HPPN</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">
+              A practical, collaborative partner for leadership teams who need clarity, alignment and delivery support. We help organisations work out what is
+              appropriate, what is viable and what should happen next — then stay close enough to help make it real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      // Build slide divs, but only set backgroundImage on the first one immediately
-      images.forEach((src, i) => {
-        const div = document.createElement('div');
-        div.className = 'slide';
-        if (i === current) {
-          div.style.backgroundImage = `url('${src}')`;
-          div.classList.add('active');
-        }
-        container.appendChild(div);
-      });
+    <!-- VALUE PROPOSITION -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-8">Grounded decisions in a noisy market</h2>
+        <p class="text-neutral-400 text-smleading-relaxed mb-6">
+          The challenge is rarely whether new technology exists. The challenge is deciding what is actually useful, financially viable, robust and right for
+          your organisation.
+        </p>
+        <p class="text-neutral-400 text-smleading-relaxed mb-12">
+          HPPN helps leadership teams cut through hype, connect siloed information and move forward with confidence. We bring together strategy, delivery
+          thinking and practical implementation support so that change does not just sound convincing in a boardroom, but works in the real world too.
+        </p>
+        <p class="text-lg font-semibold border-l-2 border-white pl-6 leading-snug">
+          Not bleeding edge for the sake of it. Appropriate, realistic and built to last.
+        </p>
+      </div>
+    </section>
 
-      const slides = container.querySelectorAll('.slide');
+    <!-- DELIVERY MODEL -->
+    <section id="delivery" class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-4">A modular delivery model with clear decision points</h2>
+        <p class="text-neutral-400 text-smmb-16 max-w-2xl mb-4">
+          HPPN works through three modules. At the end of each one, a go / no-go decision is made by the client before moving to the next stage. That keeps the
+          process flexible, low risk and easy to buy.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border border-neutral-800 p-8">
+            <div class="text-neutral-600 text-xs tracking-wider uppercase mb-3">Module 1</div>
+            <h3 class="text-lg font-semibold mb-1">Sense-making</h3>
+            <div class="text-neutral-500 text-sm mb-6">Typical duration: 4–8 weeks</div>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              A high-intensity discovery and synthesis phase focused on creating clarity fast. We connect relevant but often siloed data sources, business
+              signals and stakeholder perspectives to build a sharper picture of what is happening and where attention is needed. This goes far beyond feeding
+              data into a dashboard and expecting clients to make sense of it alone. We do the hard work of distillation — surfacing patterns, tensions,
+              opportunities and practical options for action.
+            </p>
+            <div class="text-xs font-semibold tracking-wider text-neutral-500 uppercase mb-3">Typical outputs</div>
+            <ul class="text-sm text-neutral-400 space-y-2">
+              <li>A live dashboard or working decision-support view</li>
+              <li>A distilled summary of findings and implications</li>
+              <li>Priority areas for action</li>
+              <li>Leadership-ready recommendations</li>
+            </ul>
+          </div>
+          <div class="border border-neutral-800 p-8">
+            <div class="text-neutral-600 text-xs tracking-wider uppercase mb-3">Module 2</div>
+            <h3 class="text-lg font-semibold mb-1">Planning and implementation design</h3>
+            <div class="text-neutral-500 text-sm mb-6">Typical duration: 6–12 weeks</div>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              Insight only matters if it leads to action. In this phase, we turn understanding into a realistic and sequenced plan. That means aligning key
+              stakeholders, identifying dependencies, agreeing priorities and shaping an implementation approach that can work in practice. This is often the
+              point where traditional consultancies step away. HPPN stays practical, helping teams move from discussion into something structured, shared and
+              deliverable.
+            </p>
+            <div class="text-xs font-semibold tracking-wider text-neutral-500 uppercase mb-3">Typical outputs</div>
+            <ul class="text-sm text-neutral-400 space-y-2">
+              <li>A prioritised roadmap</li>
+              <li>A practical implementation plan</li>
+              <li>Cross-functional alignment around next steps</li>
+              <li>Success measures and feedback loops</li>
+              <li>Delivery-ready briefs or workstreams</li>
+            </ul>
+          </div>
+          <div class="border border-neutral-800 p-8">
+            <div class="text-neutral-600 text-xs tracking-wider uppercase mb-3">Module 3</div>
+            <h3 class="text-lg font-semibold mb-1">Embedded delivery support</h3>
+            <div class="text-neutral-500 text-sm mb-6">Typical duration: 6–12 months, optional</div>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              For organisations that want hands-on support beyond planning, HPPN can stay involved as an embedded delivery partner. We work alongside internal
+              teams to help implement change, solve problems as they arise and create feedback mechanisms that support iteration and optimisation. This
+              long-term option brings something many organisations value highly: an external perspective that stays close enough to the work to remain useful,
+              honest and accountable.
+            </p>
+            <div class="text-xs font-semibold tracking-wider text-neutral-500 uppercase mb-3">Typical outputs</div>
+            <ul class="text-sm text-neutral-400 space-y-2">
+              <li>Practical support through implementation</li>
+              <li>Iteration and optimisation cycles</li>
+              <li>Cross-functional problem solving</li>
+              <li>Executive visibility on progress, risks and next steps</li>
+              <li>Ongoing external challenge and perspective</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-neutral-600 text-sm mt-10 text-center">
+          Each module is designed to stand on its own, so clients can move forward with confidence at a pace that suits them.
+        </p>
+      </div>
+    </section>
 
-      // Preload remaining images, then start the slideshow
-      let loaded = 0;
-      const others = images.filter((_, i) => i !== current);
+    <!-- EXAMPLE OUTPUTS / SUPPORT AREAS -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-4">How HPPN can help</h2>
+        <p class="text-neutral-400 text-smmb-16 max-w-2xl">The work will vary by organisation, but these are typical ways HPPN supports leadership teams.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-neutral-900">
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">Leadership dashboards that inform decisions</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Bring fragmented data together into a live view of what matters most, so leaders can see patterns, risks and opportunities more clearly.
+            </p>
+          </div>
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">AI and technology adoption planning</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Identify where AI and emerging technologies can genuinely improve performance, without adding unnecessary cost, complexity or dependency.
+            </p>
+          </div>
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">Cross-functional alignment</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Help leadership teams and departments get behind the same priorities, with a shared understanding of what needs to happen and why.
+            </p>
+          </div>
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">Process redesign for modern operations</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Review how work currently happens and design more joined-up, effective ways of operating across people, systems and teams.
+            </p>
+          </div>
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">Implementation support that stays practical</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Work alongside internal teams to get the right things shipped, tested and improved — not just talked about.
+            </p>
+          </div>
+          <div class="bg-black p-8">
+            <h3 class="font-semibold mb-3 text-sm">Ongoing external perspective</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Give senior leaders a trusted outside view that helps them see the wood for the trees as change unfolds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      function startSlideshow() {
-        // Fill in background images for remaining slides
-        slides.forEach((slide, i) => {
-          if (i !== current) slide.style.backgroundImage = `url('${images[i]}')`;
-        });
-        setInterval(() => {
-          slides[current].classList.remove('active');
-          current = (current + 1) % slides.length;
-          slides[current].classList.add('active');
-        }, 3000);
-      }
+    <!-- WHY HPPN -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-16">Designed to be easy to buy and useful to work with</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+          <div>
+            <h3 class="font-semibold mb-3 text-sm">Low risk by design</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Each module has a clear purpose, clear outputs and a decision point before any further commitment is made.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3 text-sm">Practical, not performative</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              We focus on what is appropriate and workable, not what is fashionable or likely to impress for five minutes.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3 text-sm">Close to delivery</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              We do not stop at recommendations. We stay involved where needed to help plans survive contact with reality.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3 text-sm">Independent and honest</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              We are not trying to sell a platform, a trend or a pre-cooked answer. We help clients choose what is right for them.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      if (others.length === 0) {
-        startSlideshow();
-      } else {
-        others.forEach(src => {
-          const img = new Image();
-          img.onload = img.onerror = () => {
-            loaded++;
-            if (loaded === others.length) startSlideshow();
-          };
-          img.src = src;
-        });
-      }
-    </script>
+    <!-- APPROACH / PHILOSOPHY -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900 bg-neutral-950">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-8">A pragmatic approach to change</h2>
+        <p class="text-neutral-400 text-smleading-relaxed mb-6">
+          Technology transformation should be useful before it is impressive. In practice, that means balancing ambition with robustness, innovation with
+          sovereignty, and pace with practicality.
+        </p>
+        <p class="text-neutral-400 text-smleading-relaxed mb-12">
+          Good enough, shipped well, is often more valuable than perfect on paper. HPPN helps organisations make intelligent progress by focusing on what will
+          genuinely improve performance, support better decisions and stand up in the real world.
+        </p>
+        <p class="text-lg font-semibold border-l-2 border-white pl-6 leading-snug">Ship, learn and iterate — without losing sight of the bigger picture.</p>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-neutral-500 text-xs tracking-wider uppercase mb-8">Led by experience</div>
+        <div class="max-w-3xl mx-auto">
+          <img src="assets/kouros.jpeg" alt="Kouros" class="float-right ml-8 mb-4 w-[200px] h-[200px] rounded-full object-cover" />
+          <p class="text-sm leading-relaxed mb-6">
+            HPPN is founded by Kouros, a technology transformation and delivery specialist with experience across B2B and B2C platforms, the creative and
+            service sectors, legal, IT and infrastructure.
+          </p>
+          <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+            His work is defined by an ability to navigate complexity, cut through hype and connect strategy to delivery. He helps organisations move from
+            uncertainty to practical action, while balancing ambition with realism and long-term value.
+          </p>
+          <p class="text-neutral-400 text-sm leading-relaxed font-medium">
+            Experienced enough to see patterns quickly. Practical enough to know what will actually work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 px-10 md:px-16 border-t border-neutral-900 bg-neutral-950">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold mb-16">Trusted by leaders navigating change</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border border-neutral-800 p-8">
+            <p class="text-neutral-300 text-sm leading-relaxed">
+              "Kouros brings clarity very quickly. He has a rare ability to understand complexity, strip away noise and help people focus on what actually
+              matters."
+            </p>
+          </div>
+          <div class="border border-neutral-800 p-8">
+            <p class="text-neutral-300 text-sm leading-relaxed">
+              "What stood out was the balance of strategic thinking and practical delivery. Not just ideas, but a credible route to action."
+            </p>
+          </div>
+          <div class="border border-neutral-800 p-8">
+            <p class="text-neutral-300 text-sm leading-relaxed">
+              "He is calm, commercially minded and very good at helping teams navigate the space between ambition and operational reality."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contact" class="py-32 px-10 md:px-16 bg-white text-black">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-6 leading-tight">Need a clearer plan for technology change?</h2>
+        <p class="text-neutral-600 text-smleading-relaxed mb-12">
+          If your organisation is navigating AI, process redesign or broader technology transformation, HPPN can help you make sense of the landscape, define
+          the right plan and deliver it in a way that works.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#" class="px-8 py-4 bg-black text-white font-semibold text-sm tracking-wider hover:bg-neutral-800 transition-colors"
+            >Book an introductory call</a
+          >
+          <a
+            href="mailto:kouros@hppn.co"
+            class="px-8 py-4 border border-black text-black font-semibold text-sm tracking-wider hover:bg-black hover:text-white transition-colors"
+            >Email Kouros</a
+          >
+        </div>
+      </div>
+    </section>
   </body>
 </html>
